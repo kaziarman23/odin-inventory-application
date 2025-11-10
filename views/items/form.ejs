@@ -1,0 +1,33 @@
+<h1><%= title %></h1>
+<form action="<%= item ? `/items/${item.id}/edit` : '/items/new' %>" method="POST">
+  <label>Name:</label>
+  <input type="text" name="name" value="<%= item ? item.name : '' %>" required>
+
+  <label>Description:</label>
+  <textarea name="description"><%= item ? item.description : '' %></textarea>
+
+  <label>Price:</label>
+  <input type="number" step="0.01" name="price" value="<%= item ? item.price : '' %>" required>
+
+  <label>Stock:</label>
+  <input type="number" name="stock" value="<%= item ? item.stock : '' %>" required>
+
+  <label>Category:</label>
+  <select name="category_id">
+    <option value="">None</option>
+    <% categories.forEach(cat => { %>
+      <option value="<%= cat.id %>" <%= item && item.category_id === cat.id ? 'selected' : '' %>><%= cat.name %></option>
+    <% }) %>
+  </select>
+
+  <label>Supplier:</label>
+  <select name="supplier_id">
+    <option value="">None</option>
+    <% suppliers.forEach(sup => { %>
+      <option value="<%= sup.id %>" <%= item && item.supplier_id === sup.id ? 'selected' : '' %>><%= sup.name %></option>
+    <% }) %>
+  </select>
+
+  <button type="submit"><%= item ? 'Update' : 'Create' %></button>
+</form>
+<a href="/items">Back to Items</a>

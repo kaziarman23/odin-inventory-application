@@ -1,0 +1,20 @@
+<h1><%= title %></h1>
+<a href="/suppliers/new">Add Supplier</a>
+<ul>
+  <% suppliers.forEach(sup => { %>
+  <li>
+    <%= sup.name %> (Email: <%= sup.contact_email %>, Phone: <%=
+    sup.phone_number %>)
+    <form action="/suppliers/delete" method="POST" style="display: inline">
+      <input type="hidden" name="id" value="<%= sup.id %>" />
+      <input
+        type="password"
+        name="adminPassword"
+        placeholder="Admin Password"
+        required
+      />
+      <button type="submit">Delete</button>
+    </form>
+  </li>
+  <% }) %>
+</ul>

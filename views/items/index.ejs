@@ -1,0 +1,22 @@
+<h1><%= title %></h1>
+<a href="/items/new">Add New Item</a>
+<ul>
+  <% items.forEach(item => { %>
+  <li>
+    <a href="/items/<%= item.id %>"><%= item.name %></a>
+    (Category: <%= item.category_name || 'None' %>, Supplier: <%=
+    item.supplier_name || 'None' %>)
+    <form action="/items/delete" method="POST" style="display: inline">
+      <input type="hidden" name="id" value="<%= item.id %>" />
+      <input
+        type="password"
+        name="adminPassword"
+        placeholder="Admin Password"
+        required
+      />
+      <button type="submit">Delete</button>
+    </form>
+    <a href="/items/<%= item.id %>/edit">Edit</a>
+  </li>
+  <% }) %>
+</ul>
